@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHLEN ATTIRE | 7 Looks. One Standard.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        dark: '#0a0f0c',
+        darker: '#060908',
+        lime: '#c6f135',
+        limedark: '#9bc42a',
+        muted: '#a0a8a4'
+      },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+  body { background: #0a0f0c; color: #f5f5f5; }
+  .scroll-video-section { height: 400vh; position: relative; }
+  .sticky-video { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  video { width: 100%; height: 100%; object-fit: cover; }
+  .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+  .cart-drawer { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+  .cart-drawer.open { transform: translateX(0); }
+  .overlay { background: rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .btn-lime { background: #c6f135; color: #0a0f0c; font-weight: 600; }
+  .btn-lime:hover { background: #d4f75a; }
+  .color-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .color-dot.active { border-color: #c6f135; }
+  @media (max-width: 768px) {
+    .scroll-video-section { height: 300vh; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <img src="images/logo.jpg" alt="ATHLEN" class="h-8 w-auto">
+        <span class="text-xl font-bold tracking-tight">ATHLEN</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#looks" class="hover:text-lime transition">Looks</a>
+        <a href="#shop" class="hover:text-lime transition">Shop</a>
+        <a href="#about" class="hover:text-lime transition">About</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="cart-btn" class="relative p-2 hover:text-lime transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-lime text-dark text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button class="md:hidden p-2" id="menu-btn">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-darker border-t border-white/10">
+    <div class="px-4 py-3 space-y-2">
+      <a href="#looks" class="block py-2">Looks</a>
+      <a href="#shop" class="block py-2">Shop</a>
+      <a href="#about" class="block py-2">About</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Scroll Video Hero -->
+<section class="scroll-video-section" id="hero">
+  <div class="sticky-video">
+    <video id="hero-video" src="video/reel.mp4" muted playsinline preload="auto" class="w-full h-full object-cover"></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-dark/40 via-transparent to-dark/60 flex items-center justify-center">
+      <div class="text-center px-6">
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4">ATHLEN<br><span class="text-lime">ATTIRE</span></h1>
+        <p class="text-xl md:text-2xl font-light tracking-widest text-muted">7 LOOKS. ONE STANDARD.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Looks / Products -->
+<section id="looks" class="py-20 md:py-28 bg-darker">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">The Collection</h2>
+      <p class="text-muted max-w-2xl mx-auto">Seven essential looks engineered for performance. Compression, stretch, and breathability in every piece.</p>
+    </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"></div>
+  </div>
+</section>
+
+<!-- Shop CTA -->
+<section id="shop" class="py-20 bg-dark border-t border-white/5">
+  <div class="max-w-4xl mx-auto text-center px-6">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">Train Harder. Look Sharper.</h2>
+    <p class="text-muted mb-8">Premium gymwear built for movement. From high-intensity sessions to recovery days.</p>
+    <a href="#looks" class="inline-block btn-lime px-8 py-4 rounded-full text-lg">Shop All Looks</a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-20 md:py-28">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">One Standard</h2>
+      <p class="text-muted leading-relaxed mb-4">ATHLEN Attire designs performance clothing that moves with you. Every piece is cut for compression where it counts, freedom where you need it, and durability that lasts through thousands of reps.</p>
+      <p class="text-muted leading-relaxed">Seven core looks. Infinite combinations. Zero compromise.</p>
+    </div>
+    <div class="bg-darker rounded-2xl p-8 border border-white/5">
+      <div class="space-y-6">
+        <div><h3 class="font-semibold text-lime mb-1">Compression Fit</h3><p class="text-sm text-muted">Engineered support that stays in place.</p></div>
+        <div><h3 class="font-semibold text-lime mb-1">4-Way Stretch</h3><p class="text-sm text-muted">Full range of motion without restriction.</p></div>
+        <div><h3 class="font-semibold text-lime mb-1">Moisture Control</h3><p class="text-sm text-muted">Wicks sweat so you stay dry and focused.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-darker border-t border-white/10 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted">
+    <p class="mb-2 font-medium text-white">ATHLEN ATTIRE</p>
+    <p>© 2026 All rights reserved. 7 Looks. One Standard.</p>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<div id="overlay" class="overlay fixed inset-0 z-40"></div>
+<div id="cart-drawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-darker z-50 border-l border-white/10 flex flex-col">
+  <div class="flex items-center justify-between p-6 border-b border-white/10">
+    <h2 class="text-xl font-bold">Your Cart</h2>
+    <button id="close-cart" class="p-2 hover:text-lime"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  <div class="p-6 border-t border-white/10">
+    <div class="flex justify-between text-lg font-semibold mb-4">
+      <span>Total</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <button id="checkout-btn" class="w-full btn-lime py-4 rounded-full text-lg">Checkout</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+  <div class="bg-darker rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-white/10">
+    <div class="p-6 border-b border-white/10 flex justify-between items-center">
+      <h2 class="text-2xl font-bold">Checkout</h2>
+      <button id="close-checkout" class="p-2 hover:text-lime"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <form id="checkout-form" class="p-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Full Name</label>
+        <input type="text" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input type="email" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Address</label>
+        <input type="text" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">City</label>
+          <input type="text" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Postal Code</label>
+          <input type="text" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Card Number</label>
+        <input type="text" placeholder="4242 4242 4242 4242" required class="w-full bg-dark border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-lime">
+      </div>
+      <button type="submit" class="w-full btn-lime py-4 rounded-full text-lg mt-4">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: "Lime Full Zip Set", price: 89, image: "images/lime.jpg", colors: ["#c6f135", "#000", "#1a1a1a"], desc: "High-compression full-zip jacket and matching leggings." },
+  { id: 2, name: "Black Crop & Shorts", price: 72, image: "images/black.jpg", colors: ["#111", "#333", "#c6f135"], desc: "Performance crop top with biker shorts." },
+  { id: 3, name: "Charcoal Flared Set", price: 85, image: "images/charcoal.jpg", colors: ["#2a2a2a", "#111", "#4a4a4a"], desc: "Long-sleeve crop with flared high-waist leggings." },
+  { id: 4, name: "Olive Sports Bra Set", price: 78, image: "images/olive.jpg", colors: ["#556b2f", "#2f4f2f", "#111"], desc: "Supportive sports bra and high-waist leggings." },
+  { id: 5, name: "Beige Short Set", price: 68, image: "images/beige.jpg", colors: ["#d4c4a8", "#c6f135", "#111"], desc: "Lightweight short set for training and recovery." },
+  { id: 6, name: "Rose Active Set", price: 82, image: "images/rose.jpg", colors: ["#c08080", "#a06060", "#111"], desc: "Soft rose set with tied hoodie detail." },
+  { id: 7, name: "Navy Quarter Zip Set", price: 92, image: "images/navy.jpg", colors: ["#0a1a3a", "#111", "#c6f135"], desc: "Quarter-zip long sleeve with matching leggings." },
+  { id: 8, name: "Grey Lounge Set", price: 75, image: "images/grey.jpg", colors: ["#a0a0a0", "#111", "#c6f135"], desc: "Relaxed grey hoodie and sweats for recovery." }
+];
+
+let cart = [];
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card bg-dark rounded-2xl overflow-hidden border border-white/5">
+      <div class="aspect-[3/4] overflow-hidden">
+        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+      </div>
+      <div class="p-5">
+        <h3 class="font-semibold text-lg mb-1">${p.name}</h3>
+        <p class="text-muted text-sm mb-3 line-clamp-2">${p.desc}</p>
+        <div class="flex gap-2 mb-4">
+          ${p.colors.map((c, i) => `<div class="color-dot ${i===0?'active':''}" style="background:${c}" data-color="${c}"></div>`).join('')}
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xl font-bold">$${p.price}</span>
+          <button class="add-to-cart btn-lime px-4 py-2 rounded-full text-sm" data-id="${p.id}">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  const itemsEl = document.getElementById('cart-items');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p class="text-muted text-center py-12">Your cart is empty.</p>';
+  } else {
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="flex gap-4 items-center">
+        <img src="${item.image}" class="w-16 h-20 object-cover rounded-lg">
+        <div class="flex-1">
+          <p class="font-medium">${item.name}</p>
+          <p class="text-sm text-muted">$${item.price}</p>
+          <div class="flex items-center gap-2 mt-1">
+            <button class="qty-btn px-2" data-id="${item.id}" data-delta="-1">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn px-2" data-id="${item.id}" data-delta="1">+</button>
+          </div>
+        </div>
+        <button class="remove-item text-muted hover:text-red-400" data-id="${item.id}">×</button>
+      </div>
+    `).join('');
+  }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty: 1 });
+  updateCartUI();
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('add-to-cart')) {
+    addToCart(parseInt(e.target.dataset.id));
+  }
+  if (e.target.classList.contains('qty-btn')) {
+    const id = parseInt(e.target.dataset.id);
+    const delta = parseInt(e.target.dataset.delta);
+    const item = cart.find(i => i.id === id);
+    if (item) {
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+  }
+  if (e.target.classList.contains('remove-item')) {
+    cart = cart.filter(i => i.id !== parseInt(e.target.dataset.id));
+    updateCartUI();
+  }
+  if (e.target.classList.contains('color-dot')) {
+    e.target.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+document.getElementById('cart-btn').onclick = () => {
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+};
+document.getElementById('close-cart').onclick = () => {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+};
+document.getElementById('overlay').onclick = () => {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+};
+
+document.getElementById('checkout-btn').onclick = () => {
+  if (cart.length === 0) return alert('Cart is empty');
+  document.getElementById('checkout-modal').classList.remove('hidden');
+  document.getElementById('checkout-modal').classList.add('flex');
+};
+document.getElementById('close-checkout').onclick = () => {
+  document.getElementById('checkout-modal').classList.add('hidden');
+  document.getElementById('checkout-modal').classList.remove('flex');
+};
+document.getElementById('checkout-form').onsubmit = e => {
+  e.preventDefault();
+  alert('Order placed! Thank you for shopping ATHLEN ATTIRE.');
+  cart = [];
+  updateCartUI();
+  document.getElementById('checkout-modal').classList.add('hidden');
+  document.getElementById('checkout-modal').classList.remove('flex');
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+};
+
+document.getElementById('menu-btn').onclick = () => {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+};
+
+// Scroll-driven video
+const video = document.getElementById('hero-video');
+const section = document.querySelector('.scroll-video-section');
+let ticking = false;
+
+function updateVideo() {
+  const rect = section.getBoundingClientRect();
+  const total = section.offsetHeight - window.innerHeight;
+  const scrolled = Math.min(Math.max(-rect.top, 0), total);
+  const progress = scrolled / total;
+  if (video.duration && !isNaN(progress)) {
+    video.currentTime = progress * video.duration;
+  }
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(updateVideo);
+    ticking = true;
+  }
+}, { passive: true });
+
+window.addEventListener('resize', updateVideo);
+video.addEventListener('loadedmetadata', updateVideo);
+
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
