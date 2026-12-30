@@ -26,7 +26,7 @@ tailwind.config = {
 <style>
   body { background: #0a0f0c; color: #f5f5f5; }
   .scroll-video-section { height: 400vh; position: relative; }
-  .sticky-video { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .sticky-video { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0a0f0c; }
   video { width: 100%; height: 100%; object-fit: cover; }
   .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
   .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
@@ -38,6 +38,7 @@ tailwind.config = {
   .btn-lime:hover { background: #d4f75a; }
   .color-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
   .color-dot.active { border-color: #c6f135; }
+  .placeholder-img { background: linear-gradient(135deg, #1a1f1c, #0a0f0c); display: flex; align-items: center; justify-content: center; color: #c6f135; font-size: 12px; text-align: center; }
   @media (max-width: 768px) {
     .scroll-video-section { height: 300vh; }
   }
@@ -45,12 +46,11 @@ tailwind.config = {
 </head>
 <body class="font-sans antialiased">
 
-<!-- Navbar -->
 <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-md border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <div class="flex items-center gap-3">
-        <img src="images/logo.jpg" alt="ATHLEN" class="h-8 w-auto">
+        <div class="w-8 h-8 bg-lime rounded flex items-center justify-center text-dark font-bold text-xs">A</div>
         <span class="text-xl font-bold tracking-tight">ATHLEN</span>
       </div>
       <div class="hidden md:flex items-center gap-8 text-sm font-medium">
@@ -78,11 +78,10 @@ tailwind.config = {
   </div>
 </nav>
 
-<!-- Scroll Video Hero -->
 <section class="scroll-video-section" id="hero">
   <div class="sticky-video">
-    <video id="hero-video" src="video/reel.mp4" muted playsinline preload="auto" class="w-full h-full object-cover"></video>
-    <div class="absolute inset-0 bg-gradient-to-b from-dark/40 via-transparent to-dark/60 flex items-center justify-center">
+    <video id="hero-video" src="video/reel.mp4" muted playsinline preload="auto" class="w-full h-full object-cover" onerror="this.style.display='none'"></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-dark/50 via-transparent to-dark/70 flex items-center justify-center">
       <div class="text-center px-6">
         <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4">ATHLEN<br><span class="text-lime">ATTIRE</span></h1>
         <p class="text-xl md:text-2xl font-light tracking-widest text-muted">7 LOOKS. ONE STANDARD.</p>
@@ -91,7 +90,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- Looks / Products -->
 <section id="looks" class="py-20 md:py-28 bg-darker">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
@@ -102,7 +100,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- Shop CTA -->
 <section id="shop" class="py-20 bg-dark border-t border-white/5">
   <div class="max-w-4xl mx-auto text-center px-6">
     <h2 class="text-3xl md:text-4xl font-bold mb-6">Train Harder. Look Sharper.</h2>
@@ -111,7 +108,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- About -->
 <section id="about" class="py-20 md:py-28">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
     <div>
@@ -129,7 +125,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- Footer -->
 <footer class="bg-darker border-t border-white/10 py-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted">
     <p class="mb-2 font-medium text-white">ATHLEN ATTIRE</p>
@@ -137,7 +132,6 @@ tailwind.config = {
   </div>
 </footer>
 
-<!-- Cart Drawer -->
 <div id="overlay" class="overlay fixed inset-0 z-40"></div>
 <div id="cart-drawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-darker z-50 border-l border-white/10 flex flex-col">
   <div class="flex items-center justify-between p-6 border-b border-white/10">
@@ -154,7 +148,6 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- Checkout Modal -->
 <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
   <div class="bg-darker rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-white/10">
     <div class="p-6 border-b border-white/10 flex justify-between items-center">
@@ -211,8 +204,8 @@ function renderProducts() {
   const grid = document.getElementById('product-grid');
   grid.innerHTML = products.map(p => `
     <div class="product-card bg-dark rounded-2xl overflow-hidden border border-white/5">
-      <div class="aspect-[3/4] overflow-hidden">
-        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+      <div class="aspect-[3/4] overflow-hidden placeholder-img">
+        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'p-4\'>${p.name}</div>'" >
       </div>
       <div class="p-5">
         <h3 class="font-semibold text-lg mb-1">${p.name}</h3>
@@ -238,7 +231,7 @@ function updateCartUI() {
   } else {
     itemsEl.innerHTML = cart.map(item => `
       <div class="flex gap-4 items-center">
-        <img src="${item.image}" class="w-16 h-20 object-cover rounded-lg">
+        <div class="w-16 h-20 bg-dark rounded-lg flex items-center justify-center text-xs text-lime">IMG</div>
         <div class="flex-1">
           <p class="font-medium">${item.name}</p>
           <p class="text-sm text-muted">$${item.price}</p>
@@ -327,17 +320,17 @@ document.getElementById('menu-btn').onclick = () => {
   document.getElementById('mobile-menu').classList.toggle('hidden');
 };
 
-// Scroll-driven video
 const video = document.getElementById('hero-video');
 const section = document.querySelector('.scroll-video-section');
 let ticking = false;
 
 function updateVideo() {
+  if (!video || !video.duration) return;
   const rect = section.getBoundingClientRect();
   const total = section.offsetHeight - window.innerHeight;
   const scrolled = Math.min(Math.max(-rect.top, 0), total);
   const progress = scrolled / total;
-  if (video.duration && !isNaN(progress)) {
+  if (!isNaN(progress)) {
     video.currentTime = progress * video.duration;
   }
   ticking = false;
